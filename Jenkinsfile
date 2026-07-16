@@ -11,7 +11,7 @@ pipeline {
 
     tools {
         maven 'Maven-3.9'   // Manage Jenkins > Tools > Maven installations — name must match
-        jdk   'JDK-17'      // Manage Jenkins > Tools > JDK installations — name must match
+        jdk   'JDK-21'      // Manage Jenkins > Tools > JDK installations — name must match
     }
 
     options {
