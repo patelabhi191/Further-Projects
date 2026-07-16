@@ -32,14 +32,14 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Compiling project...'
-                sh 'mvn -B clean compile'
+                bat 'mvn -B clean compile'
             }
         }
 
         stage('Unit Tests') {
             steps {
                 echo 'Running Calculator unit tests...'
-                sh 'mvn -B test -Dtest=CalculatorTest'
+                bat 'mvn -B test -Dtest=CalculatorTest'
             }
             post {
                 always {
@@ -51,7 +51,7 @@ pipeline {
         stage('Selenium Smoke Suite') {
             steps {
                 echo 'Running headless Selenium smoke tests...'
-                sh 'mvn -B test -DsuiteXmlFile=testng.xml -Dtest=GoogleSearchTest'
+                bat 'mvn -B test -DsuiteXmlFile=testng.xml -Dtest=GoogleSearchTest'
             }
             post {
                 always {
