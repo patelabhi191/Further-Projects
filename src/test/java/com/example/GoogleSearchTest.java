@@ -1,4 +1,4 @@
-package com.example;
+﻿package com.example;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.By;
@@ -10,10 +10,6 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
-/**
- * Dummy end-to-end / UI test — stands in for a real Selenium regression suite.
- * Runs headless so it works on a Jenkins agent with no display attached.
- */
 public class GoogleSearchTest {
 
     private WebDriver driver;
@@ -29,16 +25,20 @@ public class GoogleSearchTest {
         driver = new ChromeDriver(options);
     }
 
+    private String getTestPageUrl() {
+        return getClass().getClassLoader().getResource("test-page.html").toString();
+    }
+
     @Test
     public void homepageTitleContainsExample() {
-        driver.get("https://www.example.com");
+        driver.get(getTestPageUrl());
         String title = driver.getTitle();
         Assert.assertTrue(title.contains("Example"), "Expected title to contain 'Example' but was: " + title);
     }
 
     @Test
     public void pageContainsMoreInformationLink() {
-        driver.get("https://www.example.com");
+        driver.get(getTestPageUrl());
         boolean linkPresent = driver.findElements(By.linkText("More information...")).size() > 0;
         Assert.assertTrue(linkPresent, "Expected a 'More information...' link on the page");
     }
